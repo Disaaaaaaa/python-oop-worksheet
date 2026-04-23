@@ -1,0 +1,10 @@
+{
+  "name": "python-oop-worksheet",
+  "version": "1.0.0",
+  "description": "Interactive OOP Worksheet for Grade 11-12",
+  "scripts": {
+    "start": "npx serve .",
+    "deploy": "npx vercel"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Mastery: Inheritance & Polymorphism</title>
+    <meta name="description" content="Master OOP concepts in Python: Inheritance (11.4.2.2) and Polymorphism (11.4.2.1) with interactive tasks and live coding.">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Ace Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.2/ace.js" type="text/javascript" charset="utf-8"></script>
+    <!-- Mermaid -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
+    <!-- Pyodide -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="fade-in" style="position: relative; overflow: hidden; border-radius: 2rem; margin-bottom: 4rem;">
+            <img src="assets/hero.png" alt="Python OOP" style="width: 100%; height: 350px; object-fit: cover; opacity: 0.6; mask-image: linear-gradient(to bottom, black 50%, transparent); filter: blur(2px);">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; text-align: center; z-index: 10;">
+                <h1 style="font-size: 4rem; margin-bottom: 0.5rem; text-shadow: 0 10px 30px rgba(0,0,0,0.5);">OOP Mastery</h1>
+                <p style="color: var(--secondary); font-weight: 600; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.2em;">Polymorphism & Inheritance</p>
+            </div>
+        </header>
+
+        <!-- Theory Section -->
+        <section id="theory" class="glass-card fade-in theory-section">
+            <span class="badge">11.4.2.2</span>
+            <h2>Concept 1: Deep Dive into Inheritance</h2>
+            <p>Inheritance is a fundamental mechanism where a **subclass** (child) inherits attributes and methods from a **superclass** (parent). This creates an <em>"is-a"</em> relationship (e.g., a <code>Car</code> is-a <code>Vehicle</code>).</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+                <div>
+                    <h3>Types of Inheritance</h3>
+                    <ul>
+                        <li><strong>Single:</strong> One child, one parent.</li>
+                        <li><strong>Multiple:</strong> One child, multiple parents.</li>
+                        <li><strong>Multilevel:</strong> Grandparent → Parent → Child.</li>
+                        <li><strong>Hierarchical:</strong> One parent, multiple children.</li>
+                        <li><strong>Hybrid:</strong> A combination of the above.</li>
+                    </ul>
+                </div>
+                <div class="code-block" style="margin: 0; padding: 1rem;">
+                    <div class="mermaid">
+                    graph TD
+                        A[Animal] --> B[Mammal]
+                        A --> C[Bird]
+                        B --> D[Dog]
+                        B --> E[Cat]
+                    </div>
+                </div>
+            </div>
+
+            <h3>The `super()` Function</h3>
+            <p>In Python, <code>super()</code> allows you to call methods from the parent class without naming it explicitly. It is most commonly used in <code>__init__</code> to ensure parent attributes are correctly initialized.</p>
+            <div class="code-block">
+<pre><code>class Parent:
+    def __init__(self, name):
+        self.name = name
+
+class Child(Parent):
+    def __init__(self, name, age):
+        super().__init__(name) # Calls Parent.__init__
+        self.age = age</code></pre>
+            </div>
+
+            <h3>Method Resolution Order (MRO)</h3>
+            <p>When using multiple inheritance, Python uses the <strong>C3 Linearization</strong> algorithm to determine the order in which classes are searched for a method. You can view this order using <code>ClassName.mro()</code>.</p>
+
+            <span class="badge" style="margin-top: 4rem;">11.4.2.1</span>
+            <h2>Concept 2: Deep Dive into Polymorphism</h2>
+            <p>Polymorphism allows objects of different types to be accessed through the same interface. In Python, this is extremely flexible because of <strong>Dynamic Typing</strong>.</p>
+            
+            <div style="background: rgba(45, 212, 191, 0.05); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--secondary); margin: 2rem 0;">
+                <h3 style="color: var(--secondary); margin-top: 0;">The Pythonic Way: Duck Typing</h3>
+                <p>"If it walks like a duck and quacks like a duck, then it must be a duck."</p>
+                <p>Python doesn't check the <em>type</em> of an object; it checks for the <em>presence</em> of methods. This allows polymorphism even without a common parent class.</p>
+            </div>
+
+            <h3>Method Overloading vs. Overriding</h3>
+            <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; border: 1px solid var(--glass-border);">
+                <thead>
+                    <tr style="background: var(--primary-glow);">
+                        <th style="padding: 1rem; text-align: left;">Feature</th>
+                        <th style="padding: 1rem; text-align: left;">Method Overriding</th>
+                        <th style="padding: 1rem; text-align: left;">Method Overloading</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Scope</td>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Inheritance (Parent/Child)</td>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Within the Same Class</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Purpose</td>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Change behavior of parent method</td>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Multiple ways to call same method</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Python Support</td>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Fully supported natively</td>
+                        <td style="padding: 0.8rem; border: 1px solid var(--glass-border);">Simulated (via Default Args/Dispatch)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Operator Overloading</h3>
+            <p>Polymorphism also applies to operators. By defining "Magic Methods" (Dunder methods), you can change how operators like <code>+</code> or <code>*</code> work with your objects.</p>
+            <ul>
+                <li><code>__add__</code> : Overloads the <code>+</code> operator</li>
+                <li><code>__sub__</code> : Overloads the <code>-</code> operator</li>
+                <li><code>__str__</code> : Overloads the <code>str()</code> function</li>
+                <li><code>__len__</code> : Overloads the <code>len()</code> function</li>
+            </ul>
+        </section>
+
+        <!-- Interactive Tasks Section -->
+        <section id="tasks" class="glass-card fade-in">
+            <h2>Challenge Zone: 40 Conceptual Tasks</h2>
+            <p style="margin-bottom: 2rem; color: var(--text-muted);">Test your theoretical knowledge of OOP principles.</p>
+            
+            <div id="quiz-container" class="task-container">
+                <!-- Tasks will be injected by script.js -->
+            </div>
+        </section>
+
+        <!-- Coding Lab Section -->
+        <section id="lab" class="glass-card fade-in">
+            <h2>Coding Lab: 10 Practical Challenges</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Solve these challenges using the Python compiler below. Use <code>print()</code> to show results.</p>
+            
+            <div id="coding-tasks">
+                <!-- Coding challenges will be injected here -->
+            </div>
+
+            <div class="editor-section" style="margin-top: 3rem; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+                <h3 id="current-task-title">Code Editor</h3>
+                <div id="task-requirements" style="background: rgba(99, 102, 241, 0.1); border: 1px solid var(--primary); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-main);">
+                    Select a challenge to see requirements.
+                </div>
+                <div id="editor" class="editor-wrapper"></div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-run" onclick="runPython()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        Run Code
+                    </button>
+                    <button class="btn-run" style="background: var(--accent-green);" onclick="checkSolution()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        Check Solution
+                    </button>
+                    <button class="btn-run" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border);" onclick="resetEditor()">
+                        Reset
+                    </button>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Console Output</label>
+                    <pre id="output">Loading Python environment...</pre>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; padding: 3rem; color: var(--text-muted);">
+            <p>&copy; 2024 NIS Computer Science Mastery Platform</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
